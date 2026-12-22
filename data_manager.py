@@ -1,15 +1,21 @@
 import pandas as pd
 
-class Importer():
+class DataManager():
     def __init__(self):
         pass
 
-    def import_file(self, file_address):
-        self.data = pd.read_odf(file_address)
+    def importFile(self, file_address):
+        self.data = self.__prepareData(pd.read_excel(file_address))
         return 
 
-    def get_data(self):
+    def getData(self):
         return self.data
+
+    def __prepareData(self, data):
+        preparedData = []
+        for k, row in data.iterrows():
+            preparedData.append(dict(row))
+        return preparedData
 
 
 data = [
@@ -72,45 +78,5 @@ data = [
         'voltage' : 16500,
         'length' : 0.015,
         'mass' : 0.0193,
-    },
-]
-
-
-data = [
-    {
-        'current' : 4*10**-6,
-        'voltage' : 14000,
-        'length' : 0.3,
-        'force' : 0.05493,
-    },
-    {
-        'current' : 16*10**-6,
-        'voltage' : 18000,
-        'length' : 0.3,
-        'force' : 0.06592,
-    },
-    {
-        'current' : 37*10**-6,
-        'voltage' : 22000,
-        'length' : 0.3,
-        'force' : 0.08789,
-    },
-    {
-        'current' : 68*10**-6,
-        'voltage' : 26000,
-        'length' : 0.3,
-        'force' : 0.11261,
-    },
-    {
-        'current' : 139*10**-6,
-        'voltage' : 32000,
-        'length' : 0.3,
-        'force' : 0.14832,
-    },
-    {
-        'current' : 200*10**-6,
-        'voltage' : 36000,
-        'length' : 0.3,
-        'force' : 0.17304,
     },
 ]
